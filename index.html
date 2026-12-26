@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Daily setup guide</title>
+<meta name="claude:search" content="Setup guide website for Daily, a Pebble Time 2 watch app. Eight pages cover installing it, voice commands, Apple Calendar, Apple Notes, TomTom traffic, Big Days countdowns, messages with Pebble's Chat app, and fixing problems. Bold colour bands with pictures of the watch screens. Also a manual or help site.">
+<meta name="description" content="How to set up Daily on a Pebble Time 2: voice, Apple Calendar, Apple Notes, TomTom traffic, Big Days and messages.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/Barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/Barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-weight:600;font-display:swap;src:url(fonts/BarlowSemiCondensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-weight:700;font-display:swap;src:url(fonts/BarlowSemiCondensed-700.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#585858,#b0b0b0);--rule:light-dark(#d8d8d8,#3a3a3a);--soft:light-dark(#f3f3f3,#202020);--link:light-dark(#0044cc,#8db4ff);--g:#007f43;--r:#d4004a;--a:#ffaa00;--b:#0050f0;--k:light-dark(#141414,#2c2c2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.home,.btn,.line b,.say dt{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;line-height:1.1;font-weight:700}
+h1{font-size:clamp(34px,6vw,52px);margin:0 0 12px;text-wrap:balance}h2{font-size:28px;margin:44px 0 12px}h3{font-size:21px;margin:28px 0 8px}
+p,ul,ol,dl{margin:0 0 16px}a{color:var(--link);text-underline-offset:3px}
+.wrap>p,.wrap>ul,.wrap>ol.steps{max-width:68ch}img{max-width:100%;height:auto;display:block;image-rendering:pixelated}
+.wrap{max-width:1040px;margin:auto;padding-inline:max(20px,4vw)}.scroll,pre{overflow-x:auto}code{overflow-wrap:anywhere;background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--soft);padding:14px;border-radius:6px;margin:10px 0;max-width:100%}pre code{padding:0;overflow-wrap:normal;background:none}
+.top{display:block}header.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:20px;padding-inline:max(20px,4vw)}
+.home{font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}header nav{display:flex;gap:2px;scrollbar-width:none}
+header nav a{flex:none;color:var(--mut);text-decoration:none;padding:12px 10px;min-height:48px;border-bottom:3px solid transparent}header nav a[aria-current]{color:var(--ink);border-color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.g{background:var(--g);color:#fff}.r{background:var(--r);color:#fff}.b{background:var(--b);color:#fff}.k{background:var(--k);color:#fff}.a{background:var(--a);color:#141414}
+.band{padding-block:clamp(32px,6vw,60px)}.band p{margin:0}.lead{font-size:20px;line-height:1.4;max-width:52ch}
+.hero{padding-block:clamp(36px,6vw,72px)}.hero p{max-width:52ch}.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,6vw,80px);align-items:center}.two.top{align-items:start}
+.btn{display:inline-block;background:#fff;color:#141414;text-decoration:none;font-size:20px;padding:14px 24px;border-radius:6px;margin-top:8px}
+figure{margin:0}.watch{background:#141414;padding:18px;border-radius:26px;box-shadow:0 10px 0 #0003}.watch img{width:230px;border-radius:4px}.two.top .watch{margin-top:44px;box-shadow:none}.two.top .watch img{width:200px}
+.line{list-style:none;padding:0;margin:32px 0}.line li{border-bottom:1px solid var(--rule)}
+.line a{display:block;position:relative;padding:16px 76px 16px 0;color:var(--ink);text-decoration:none}.line small,.line span{display:block;color:var(--mut)}.line small{font-size:15px}.line b{display:block;font-size:25px;margin:2px 0}
+.line a::after{content:"";position:absolute;right:0;top:0;bottom:-1px;width:44px;background:var(--c)}
+.line a::before{content:"";position:absolute;right:44px;top:50%;border:12px solid transparent;border-right-color:var(--c);translate:0 -50%;opacity:0}.line li:first-child a::before,.line a:hover::before,.line a:focus-visible::before{opacity:1}.line:hover li:first-child a:not(:hover)::before{opacity:0}
+.cg{--c:var(--g)}.cr{--c:var(--r)}.cb{--c:var(--b)}.ca{--c:var(--a)}.ck{--c:var(--k)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding-block:24px;border-bottom:1px solid var(--rule)}dt{font-weight:600}.facts dt{color:var(--mut);font-weight:400;font-size:15px}.facts dd{margin:0;font-weight:600;line-height:1.35}
+.page>.wrap{padding-bottom:56px}.page>.band+.wrap>p:first-child{margin-top:32px}
+.steps{padding-left:28px}.steps li{margin-bottom:10px;padding-left:4px}.steps li::marker{font-weight:700}.steps ul{margin:6px 0;padding-left:20px}.steps ul li{margin:0}
+.note{background:var(--soft);padding:16px 18px;border-radius:6px}.warn{padding:16px 18px;border-radius:6px;border:2px solid light-dark(#d4004a,#ff5c8d)}
+.big{margin-top:32px;max-width:none}.big h2{margin-top:0}.big p{margin:0;max-width:68ch}
+.shots{display:flex;flex-wrap:wrap;gap:20px;margin:20px 0}.shots figure{width:200px}.shots img{width:200px;border:1px solid var(--rule)}figcaption{font-size:15px;color:var(--mut);margin-top:6px;line-height:1.35}
+.scenes{margin-top:32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.scenes figure,.scenes img{width:100%}
+table{border-collapse:collapse;width:100%;margin:0 0 20px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}th{color:var(--mut);font-weight:400;font-size:15px}td:first-child{font-weight:600}
+.say{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-top:1px solid var(--rule)}.say>*{margin:0;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}.say dt{font-size:20px}.say dt::before{content:"\201C"}.say dt::after{content:"\201D"}
+footer{background:var(--k);color:#fff;padding-block:24px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#fff}
+[hidden]{display:none!important}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.scenes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.watch{justify-self:start}.two.top .watch{margin-top:0}.say{display:block}.say dt{border:0;padding-bottom:2px}.say dd{padding-top:0}.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.home{font-size:18px}
+.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.stack td:nth-child(3){color:var(--mut)}}
+.facts+p{margin-top:26px}
+</style></head><body>
+<header class="top"><a class="home" href="#home">Daily guide</a><nav aria-label="Guide pages" class="scroll"><a href="#start">Start</a><a href="#say">Voice</a><a href="#calendar">Calendar</a><a href="#notes">Notes</a><a href="#traffic">Traffic</a><a href="#bigdays">Big Days</a><a href="#messages">Messages</a><a href="#help">Help</a></nav></header>
+<main>
+
+<section class="page" id="home">
+<div class="hero g"><div class="wrap two"><div><h1>Set up Daily on your Pebble</h1>
+<p class="lead">Daily shows what's next, where you're going, what to remember and how today looks, without taking your phone out.</p>
+<p>It works as soon as you install it. Everything after the first page of this guide is optional, so set up only what you'll use.</p>
+<p><a class="btn" href="#start">Start here</a></p></div>
+<figure class="watch"><img src="img/today.png" width="200" height="228" alt="Daily's Today card: 3 sleeps to Christmas, then Cloudy, 8 degrees, no warnings"></figure></div></div>
+<div class="wrap"><ol class="line">
+<li class="cg"><a href="#start"><small>Everyone</small><b>Start here</b><span>Install it, allow permissions and learn the buttons</span></a></li>
+<li class="ck"><a href="#say"><small>Everyone</small><b>What you can say</b><span>Notes, events and timers, with examples</span></a></li>
+<li class="cr"><a href="#calendar"><small>Optional, free</small><b>Apple Calendar</b><span>See your events, and add or delete them from your watch</span></a></li>
+<li class="ca"><a href="#notes"><small>Optional, free, iPhone</small><b>Apple Notes and lists</b><span>Copy notes and shopping lists to your iPhone</span></a></li>
+<li class="cb"><a href="#traffic"><small>Optional, free key</small><b>Traffic with TomTom</b><span>Journey times and when to leave</span></a></li>
+<li class="cg"><a href="#bigdays"><small>Everyone</small><b>Big Days</b><span>Count down to Christmas, birthdays and holidays</span></a></li>
+<li class="ca"><a href="#messages"><small>Optional, free, not part of Daily</small><b>Messages from your watch</b><span>Send and answer iMessages with Pebble's Chat app</span></a></li>
+<li class="ck"><a href="#help"><small>Everyone</small><b>Problems and privacy</b><span>What each error means and where your details are kept</span></a></li>
+</ol>
+<p class="note">This guide is for Daily 3.3 on the Pebble Time 2. A Pebble 2 Duo runs Daily 1.8, which has fewer features and different screens. The watch pictures show sample data.</p></div>
+</section>
+
+<section class="page" id="start">
+<div class="band g"><div class="wrap"><h1>Start here</h1><p class="lead">Install Daily, let it see what it needs and put it on a button.</p></div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>You get</dt><dd>Weather, notes, timers, places, steps, Big Days and your calendar</dd></div><div><dt>Cost</dt><dd>Free, no accounts</dd></div><div><dt>Time</dt><dd>About 5 minutes</dd></div><div><dt>You need</dt><dd>A Pebble Time 2 and Pebble app 2.0 or later</dd></div></dl>
+<h2>Install and allow permissions</h2>
+<ol class="steps">
+<li>Open <a href="https://apps.repebble.com/daily_af060a44fe8748759101a89a">Daily in the Pebble Appstore</a> and install it.</li>
+<li>Open Daily on your watch while your phone is nearby.</li>
+<li>The Pebble app asks about each permission the first time Daily uses it. Say yes to the ones you want:
+<ul><li>Location is for weather, places and travel times.</li><li>Calendar is for your next event and clashes.</li><li>Health is for today's steps.</li><li>Timeline is for "Leave by" pins.</li></ul>
+If you say no, Daily still works without that part.</li>
+<li>Daily asks once, "Count down to Christmas?". Up is Yes and Down is No.</li>
+</ol>
+<p class="note">On Pebble app 1.16 to 1.18, the calendar and Apple Notes features need one extra switch: Settings, Plugins, "Plugins / permissions preview". From 2.0 they're always on.</p>
+<h2>Put Daily on a button</h2>
+<ol class="steps">
+<li>On the watch, open Settings, then Quick Launch.</li>
+<li>Choose Hold Up, then Apps, then Daily. Do the same for Hold Down if you like.</li>
+</ol>
+<p>From the watch face, holding Up now starts listening straight away and holding Down opens Daily. You can change what each one does in Daily's settings, under Reminders &amp; voice.</p>
+<h2>Find your way around</h2>
+<p>There are four cards: Today, Next up, Notes and Where to. Daily always opens on Today, and Down takes you through each card and on to the next.</p>
+<div class="shots"><figure><img src="img/today.png" width="200" height="228" alt="Daily's Today card: 3 sleeps to Christmas, then Cloudy, 8 degrees, no warnings"><figcaption>Today opens with any countdown, then the weather.</figcaption></figure><figure><img src="img/today-events.png" width="200" height="228" alt="Today further down: a team catch-up at 15:30 and a dentist appointment at 17:00"><figcaption>Next is everything left today.</figcaption></figure><figure><img src="img/next.png" width="200" height="228" alt="The Next up card with a haircut tomorrow at 09:30 and a car service at 14:00"><figcaption>Next up starts with tomorrow.</figcaption></figure><figure><img src="img/opened.png" width="200" height="228" alt="An opened entry with a tick, three dots and a bin down the right side"><figcaption>An opened entry, with its buttons down the side.</figcaption></figure></div>
+<p>Running timers go to the top of Today. If there's something to watch out for, such as rain at 3pm, a warning takes the weather's place.</p>
+<table><thead><tr><th>Button</th><th>On a card</th><th>In an opened entry</th></tr></thead><tbody>
+<tr><td>Down</td><td>Next entry, then the next card</td><td>Delete (a calendar event asks how)</td></tr>
+<tr><td>Up</td><td>Previous entry or card</td><td>Done (on Where to, the journey; on the weather, refresh)</td></tr>
+<tr><td>Select</td><td>Open the entry</td><td>Everything else</td></tr>
+<tr><td>Hold Select</td><td>Add something by voice</td><td></td></tr>
+<tr><td>Back</td><td>Leave Daily</td><td>Back to the card</td></tr></tbody></table>
+<p>By touch, swipe up or down to change card, tap to open, hold to speak and swipe right to go back.</p>
+<h2>Save a place</h2>
+<p>Stand there, go to Where to, press Select, then the three dots, then "Save here as…". Pick a name such as Home or Work, or say your own. To remember where you've parked, hold Select on Where to. Daily keeps up to eight places.</p>
+<h2>Change the settings</h2>
+<p>Open Daily's settings in the Pebble app on your phone. You can set the text size, dark mode, miles or kilometres, and °C or °F. Press the green Save button at the bottom when you've finished.</p>
+<p>Dark mode starts as "Same as watch", which needs watch software 4.45 or newer. On older software, choose On to have it all the time.</p>
+</div></section>
+
+<section class="page" id="say">
+<div class="band k"><div class="wrap"><h1>What you can say</h1><p class="lead">Hold Up on the watch face and speak. Your phone needs to be connected.</p></div></div>
+<div class="wrap">
+<p>This works once Daily is on the Hold Up button (<a href="#start">Start here</a> shows how). Inside Daily, hold Select on a card instead.</p>
+<h2>Notes and lists</h2>
+<dl class="say"><dt>Add note: parked on level 3</dt><dd>Saves a note. "Noted" shows for 2 seconds, and Back undoes it.</dd>
+<dt>Gate code 4512</dt><dd>With no time or date, anything you say becomes a note.</dd>
+<dt>Add eggs to the shopping list</dt><dd>Puts eggs on that list, and starts the list if it's new.</dd>
+<dt>Add bacon to list</dt><dd>Uses the list you last added to.</dd>
+<dt>Take milk off the list</dt><dd>Removes one item. "Remove" and "cross off" work too.</dd></dl>
+<h2>Calendar events</h2>
+<p>These go to your iCloud Calendar, so <a href="#calendar">set that up</a> first.</p>
+<dl class="say"><dt>Bins out at 8pm</dt><dd>Mentioning a time or date makes it an event.</dd>
+<dt>Remind me to call Sam tomorrow at 10</dt><dd>Adds an event, and your iPhone gives the alert.</dd>
+<dt>Add calendar event dentist 23rd December at 14:00 for 2 hours</dt><dd>Sets the length too. Without one, it's 30 minutes.</dd>
+<dt>Add reminder renew the car tax</dt><dd>With no time, Daily suggests the next hour and waits for Select.</dd></dl>
+<p>When the time is clear, the event counts down for 3 seconds and adds itself. Up and Down move it by 15 minutes, and Back cancels.</p>
+<h2>Timers</h2>
+<dl class="say"><dt>Set a timer for 30 minutes</dt><dd>Starts straight away. Back undoes it.</dd>
+<dt>Set a pasta timer for 8 minutes</dt><dd>Gives it a name, so you know which one is ringing.</dd>
+<dt>Set a timer for 6pm</dt><dd>That's a time of day, so it becomes a calendar event.</dd></dl>
+<div class="shots"><figure><img src="img/timer-set.png" width="200" height="228" alt="Timer set: 20 min, Pasta, rings at 14:30, with Back to undo"><figcaption>Daily shows when it will ring.</figcaption></figure><figure><img src="img/timer-today.png" width="200" height="228" alt="Today in dark mode with a pasta timer at the top, 19:59 left"><figcaption>It then runs at the top of Today.</figcaption></figure><figure><img src="img/timer-15.png" width="200" height="228" alt="An orange screen counting down with 15 seconds left"><figcaption>You get a warning at 15 seconds.</figcaption></figure><figure><img src="img/timer-up.png" width="200" height="228" alt="Time's up, with buttons for 1 more minute, Stop and 5 more minutes"><figcaption>Press Stop, or add a little more time.</figcaption></figure></div>
+<p>You need your phone to set a timer by voice, but not while it runs. Up to four can run at once, for up to 24 hours each. To add time or cancel one, open it on Today. Your watch's volume and mute settings apply.</p>
+<h2>Big Days</h2>
+<dl class="say"><dt>Count down to Mum's birthday on 14 March</dt><dd>Check the date, then press Select to save.</dd>
+<dt>Count down to our holiday in Majorca on 12 June</dt><dd>Gets the holiday scene on the day.</dd>
+<dt>Count down to Halloween</dt><dd>Daily already knows the date of some days.</dd></dl>
+<h2>Messages</h2>
+<p>Daily doesn't send messages. If you say "Message Sam, on my way", it saves that as a note, or as an event if you mention a time. To send one, use <a href="#messages">Pebble's Chat app</a>.</p>
+<h2>If you'd rather check first</h2>
+<p>In Daily's settings, open Reminders &amp; voice and set "After speaking" to "Let me check first". Nothing is then saved until you press Select.</p>
+</div></section>
+
+<section class="page" id="calendar">
+<div class="band r"><div class="wrap"><h1>Apple Calendar</h1><p class="lead">Daily can show the events on your phone, and add new ones to iCloud or delete them when you ask.</p></div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>You get</dt><dd>Events by voice, alerts from your iPhone, and Delete from your watch</dd></div><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Time</dt><dd>About 10 minutes</dd></div><div><dt>You need</dt><dd>An Apple Account with two-factor authentication</dd></div></dl>
+<h2>See your events</h2>
+<p>Say yes when the Pebble app asks if Daily can use your calendar. Today then shows the rest of today's events, and Next up shows tomorrow's. They come from the calendars on your phone. All-day events are left out. If that's all you want, you can stop here.</p>
+<h2>Create a password just for Daily</h2>
+<p>Adding or deleting events needs an app-specific password. Your normal Apple password won't work here, so don't type it into Daily.</p>
+<ol class="steps">
+<li>Sign in at <a href="https://account.apple.com">account.apple.com</a>.</li>
+<li>Go to Sign-In and Security, then App-Specific Passwords.</li>
+<li>Choose "Generate an app-specific password" and name it Daily.</li>
+<li>Copy the password. It looks like xxxx-xxxx-xxxx-xxxx.</li>
+</ol>
+<h2>Turn it on in Daily</h2>
+<ol class="steps">
+<li>Open Daily on your watch and leave it open.</li>
+<li>In the Pebble app, open Daily's settings, then iCloud Calendar. Set "Add to iCloud Calendar" to On.</li>
+<li>Enter your Apple Account email and the app-specific password.</li>
+<li>Tap "Save &amp; find my calendars". Settings closes, which is normal.</li>
+<li>Wait for the watch to say how many calendars it found.</li>
+<li>Open settings again, pick a calendar under "Add events to:" and press Save.</li>
+</ol>
+<h2>Get the alerts on your watch</h2>
+<p>The alert comes from your iPhone. Under Settings, Notifications, Calendar, allow notifications. Then check that the Pebble app is passing Calendar notifications to your watch.</p>
+<h2>Delete an event</h2>
+<div class="shots"><figure><img src="img/bin.png" width="200" height="228" alt="A choice of Delete from iPhone too, or Hide in Daily"><figcaption>The bin asks each time.</figcaption></figure><figure><img src="img/not-deleted.png" width="200" height="228" alt="Not deleted. Other people are in it. Delete it on your iPhone"><figcaption>If it can't delete an event, it says why.</figcaption></figure></div>
+<p>Open the event and press Down for the bin, then choose:</p>
+<ul><li>"Delete from iPhone too" removes it from your iCloud calendar. This is selected first, so check before you press Select.</li>
+<li>"Hide in Daily" takes it off your watch and leaves your calendar alone.</li></ul>
+<p>For a repeating event, only that day's goes. Daily won't delete an event with other people in it, because iCloud could email them. It also leaves events in calendars you can't change, and any two that look the same.</p>
+<h2>Good to know</h2>
+<ul><li>Done hides an event in Daily only. Your calendar isn't changed.</li>
+<li>Changing your main Apple password cancels every app-specific password, so you'd need to make a new one for Daily.</li>
+<li>You can cancel Daily's password at any time on the same Apple page.</li>
+<li>Daily can show a work calendar that's on your phone, but it can only add or delete events in iCloud.</li></ul>
+</div></section>
+
+<section class="page" id="notes">
+<div class="band a"><div class="wrap"><h1>Apple Notes and lists</h1><p class="lead">Notes always stay on your watch. This also sends a copy to your iPhone.</p></div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>You get</dt><dd>Your spoken notes and lists in Apple Notes</dd></div><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Time</dt><dd>About 5 minutes, or 20 with the Shortcut</dd></div><div><dt>You need</dt><dd>An iPhone and the Apple Notes plugin</dd></div></dl>
+<div class="two top"><div>
+<h2>Connect Apple Notes</h2>
+<ol class="steps">
+<li>Install <a href="https://apps.repebble.com/apple-notes_d2da1e2234c04bef92c62379">Apple Notes from the Pebble Appstore</a>. It's a plugin by Core Devices, who make the Pebble app.</li>
+<li>In the Pebble app, open Apps, then the Plugins tab, then the settings for Apple Notes.</li>
+<li>Tap "Sign in with Apple/iCloud". Tick "Keep me signed in" as you go.</li>
+<li>Choose "Create a new Apple Note each time".</li>
+<li>Open Daily's settings, then Send to. Set "Send notes to" to Apple Notes and press Save.</li>
+</ol></div>
+<figure class="watch"><img src="img/notes.png" width="200" height="228" alt="The Notes card with where the car is parked, a shopping list and a gate code"></figure></div>
+<p class="note">Apple has no official way for other apps to add notes, so the plugin uses an unofficial connection to iCloud and could stop working if Apple changes something. It signs in with your normal Apple Account, and its notes say Advanced Data Protection probably has to be off.</p>
+<h2>Keep a shopping list in one note</h2>
+<p>With the settings above, each item arrives as its own note, such as "Shopping list: eggs". There are two ways to bring them together.</p>
+<h3>The quick way</h3>
+<p>In the Apple Notes plugin's settings, choose "Append to one existing Apple Note" and pick the note. Everything Daily sends then goes into it, including notes that aren't shopping. We haven't tried this one with Daily yet.</p>
+<h3>The tidy way: a Shortcut</h3>
+<p>This Shortcut moves shopping items into one note each time you open Notes. It was built and tested on iOS 27.</p>
+<ol class="steps">
+<li>In Notes, create a note with the title <b>Shopping list</b>, with no colon.</li>
+<li>In Shortcuts, create a new shortcut called "Tidy shopping list".</li>
+<li>Add <b>Find Notes</b>, where Name contains <code>Shopping list:</code> with the colon. Sort by Creation Date, oldest first.</li>
+<li>Add <b>If</b>, and set it to: Name has any value.</li>
+<li>Inside the If, add <b>Repeat with Each</b> for the notes found. Inside that, add <b>Replace Text</b>. Replace <code>Shopping list: </code> (with a space after the colon) with nothing, in Repeat Item.</li>
+<li>Still inside the repeat, add <b>Append to Note</b>. Append Updated Text to your Shopping list note.</li>
+<li>After End Repeat, but before Otherwise, add <b>Delete Notes</b>. Press and hold its field, choose Select Variable, and tap the result of Find Notes. Don't choose a note from the list.</li>
+<li>Leave Otherwise empty.</li>
+</ol>
+<p class="warn"><b>Don't leave out the If.</b> Without it, when there's nothing to tidy, the Shortcut asks which of all your notes to delete. If it ever asks that, cancel.</p>
+<h3>Test it before you automate it</h3>
+<ol class="steps">
+<li>With no "Shopping list:" notes waiting, press play. Nothing should happen, and you shouldn't be asked to delete anything.</li>
+<li>Say "Add eggs to the shopping list" to your watch, wait for the note to arrive and press play. Eggs should move to your main note.</li>
+<li>To run it by itself, search the Shortcut's actions for App, add the App trigger, and choose Notes and Is Opened.</li>
+<li>Once both tests pass, you can stop the delete question. Go to Settings, Apps, Shortcuts, Advanced and turn on "Allow Deleting Without Confirmation". This applies to all your Shortcuts.</li>
+</ol>
+<p>Deleted notes stay in Recently Deleted for 30 days. For another list, copy the Shortcut and change the name in both places. Taking an item off on the watch doesn't remove it from your iPhone.</p>
+<h2>Other apps</h2>
+<p>"Send notes to" lists every plugin on your phone that can take a note, so you may see others there.</p>
+</div></section>
+
+<section class="page" id="traffic">
+<div class="band b"><div class="wrap"><h1>Traffic with TomTom</h1><p class="lead">Add a free key and Daily can tell you when to set off.</p></div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>You get</dt><dd>Live journey times by car and "Leave by" alerts</dd></div><div><dt>Cost</dt><dd>Free within TomTom's monthly allowance</dd></div><div><dt>Time</dt><dd>About 5 minutes</dd></div><div><dt>You need</dt><dd>A free TomTom developer account, no payment card</dd></div></dl>
+<h2>With and without a key</h2>
+<table><thead><tr><th>Where to shows</th><th>No key</th><th>With a key</th></tr></thead><tbody>
+<tr><td>Your next appointment with a place</td><td>Yes</td><td>Yes</td></tr><tr><td>Distance to saved places</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Journey time and best route</td><td>No</td><td>Yes</td></tr><tr><td>Delays, and the cause if reported</td><td>No</td><td>Yes</td></tr><tr><td>"Leave by" on your Timeline</td><td>No</td><td>Yes</td></tr></tbody></table>
+<h2>Get the key and add it</h2>
+<ol class="steps">
+<li>Sign up at <a href="https://developer.tomtom.com">developer.tomtom.com</a> and copy the API key from your dashboard.</li>
+<li>In Daily's settings, open Where to &amp; traffic and set Live traffic to On.</li>
+<li>Paste the key and tap "Test key". You should see "Key works".</li>
+<li>Press Save.</li>
+</ol>
+<p>TomTom sets a free number of requests a month for each of its services. If you use them up on the free plan, it stops answering until the allowance renews, and you aren't charged. The numbers are on <a href="https://docs.tomtom.com/pricing">TomTom's pricing page</a>.</p>
+<h2>Use it</h2>
+<ul>
+<li>Give a calendar event a location. Where to shows when to leave to arrive on time.</li>
+<li>Open a saved place and press Up for the journey from where you are now. Press Down there to be reminded when to leave.</li>
+<li>Call an event "Leave for Home" and Daily treats its time as when you set off, then shows when you'll get there.</li>
+</ul>
+<p class="note">Journeys are by car only. Daily ignores locations that look like online meetings or rooms.</p>
+</div></section>
+
+<section class="page" id="bigdays">
+<div class="band g"><div class="wrap"><h1>Big Days</h1><p class="lead">Count the sleeps to a day that matters, then open Daily when it comes.</p></div></div>
+<div class="wrap">
+<div class="shots scenes">
+<figure><picture><source srcset="img/christmas.png" media="(prefers-reduced-motion:reduce)"><img src="img/christmas.gif" width="200" height="228" alt="A present unwraps itself in the snow"></picture><figcaption>Christmas</figcaption></figure>
+<figure><picture><source srcset="img/birthday.png" media="(prefers-reduced-motion:reduce)"><img src="img/birthday.gif" width="200" height="228" alt="Candles go out on a cake, then confetti and balloons"></picture><figcaption>Birthdays</figcaption></figure>
+<figure><picture><source srcset="img/holiday.png" media="(prefers-reduced-motion:reduce)"><img src="img/holiday.gif" width="200" height="228" alt="A plane tows the word Majorca past a palm tree"></picture><figcaption>Holidays</figcaption></figure>
+<figure><picture><source srcset="img/anniversary.png" media="(prefers-reduced-motion:reduce)"><img src="img/anniversary.gif" width="200" height="228" alt="Two glasses clink and hearts rise"></picture><figcaption>Anniversaries</figcaption></figure>
+<figure><picture><source srcset="img/new-year.png" media="(prefers-reduced-motion:reduce)"><img src="img/new-year.gif" width="200" height="228" alt="Fireworks over a city at night"></picture><figcaption>Everything else</figcaption></figure></div>
+<h2>Add a day</h2>
+<ol class="steps">
+<li>Hold Select on Today and say "Count down to Mum's birthday on 14 March".</li>
+<li>Check the name and date. Up and Down move it by a day.</li>
+<li>Press Select to save, or Back to leave it.</li>
+</ol>
+<p>You can also say "in 10 days" or "on Friday". Christmas, New Year, Halloween, Valentine's Day and a few others don't need a date. For a holiday, say "our holiday in…" or a well-known place.</p>
+<h2>When the countdown shows</h2>
+<p>The countdown starts 14 days before and sits at the top of Today. Christmas, for example, shows from 11 December. If you save a day that's further off, Daily tells you when its countdown will start.</p>
+<div class="shots"><figure><img src="img/big-check.png" width="200" height="228" alt="The check screen: Sam's birthday, Tue 20 Apr, 119 sleeps, every year"><figcaption>Check the date.</figcaption></figure><figure><img src="img/big-saved.png" width="200" height="228" alt="A message: Saved. Countdown starts 6 Apr"><figcaption>A day further off waits its turn.</figcaption></figure><figure><img src="img/today.png" width="200" height="228" alt="Today with 3 sleeps to Christmas at the top, then the weather"><figcaption>From 14 days before, it leads Today.</figcaption></figure></div>
+<p>If more than one day is within 14 days, Today shows the nearest.</p>
+<h2>See all your days</h2>
+<p>On Today, go to the weather or a warning and press Select to open it. Press Select again for the three dots, then choose Big days. If a countdown is showing, you can open that instead and choose See all.</p>
+<div class="shots"><figure><img src="img/big-dots.png" width="200" height="228" alt="Menu with See all, Big days and Refresh weather"><figcaption>Choose Big days.</figcaption></figure><figure><img src="img/big-all.png" width="200" height="228" alt="A list of big days: Mum's birthday in 82 sleeps and Majorca in 172 sleeps"><figcaption>Every day you've added is here.</figcaption></figure><figure><img src="img/big-more.png" width="200" height="228" alt="Menu with Play it now, Just this year and Delete"><figcaption>Select one to play, change or delete it.</figcaption></figure></div>
+<h2>On the day</h2>
+<p>The scene plays the first time you open Daily and lasts about 7 seconds. Back skips it. To see one early, choose "Play it now" from the list, however far off the day is.</p>
+<h2>Good to know</h2>
+<ul><li>Christmas, birthdays and anniversaries come back every year. Other days go once they've passed. You can switch either from the list of big days.</li>
+<li>Daily holds 12. Saying a name again moves that day to the new date.</li>
+<li>Big Days don't buzz and don't go into your calendar.</li>
+<li>With Animations off in settings, you get a still picture for 3 seconds.</li></ul>
+</div></section>
+
+<section class="page" id="messages">
+<div class="band a"><div class="wrap"><h1>Messages from your watch</h1><p class="lead">Pebble's own Chat app can send iMessages, and you can reply when one arrives.</p></div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>You get</dt><dd>New messages to people you choose, and replies to Messages notifications</dd></div><div><dt>Cost</dt><dd>Nothing extra</dd></div><div><dt>Time</dt><dd>About 5 minutes</dd></div><div><dt>You need</dt><dd>An iPhone with iOS 27 or later, and an up-to-date Pebble app</dd></div></dl>
+<p>Chat comes with your Pebble and works separately from Daily. You don't need Daily to use it, and Daily can't send messages through it.</p>
+<h2>1. Set up messaging</h2>
+<ol class="steps">
+<li>In the Pebble app, open Settings, then Chat, and tap "Set up messaging".</li>
+<li>Tap Install Shortcut. When Shortcuts opens, tap Add Shortcut, then go back to the Pebble app.</li>
+<li>Tap Open Shortcuts. On the Automation screen, turn on "When I get a notification from Pebble", then go back to the Pebble app.</li>
+<li>Tap Test messaging. If your iPhone asks to allow access to Messages, allow it. The test doesn't send anything.</li>
+</ol>
+<p>When it works, the Pebble app says "Messaging is set up!"</p>
+<h2>2. Add your people</h2>
+<ol class="steps">
+<li>In the same Chat settings, open Contacts and tap Add contact.</li>
+<li>Add each person you want to message. Drag them into the order you'd like.</li>
+<li>Open Replies to write your own short answers. You can have up to 8, with 30 characters in each.</li>
+</ol>
+<h2>3. Send a message</h2>
+<ol class="steps">
+<li>Open Chat on your watch and choose a person.</li>
+<li>Speak your message or pick a reply. Try one to yourself first.</li>
+</ol>
+<p>To answer someone, open their Messages notification on your watch and choose Reply. Your iPhone needs to be nearby and connected.</p>
+<h2>If it stops working</h2>
+<ul><li>In the Pebble app's Chat settings, tap "Test messaging". If you see "Set up messaging" instead, go through those steps again.</li>
+<li>In Shortcuts, check that Pebble Chat is still there and its automation is turned on.</li>
+<li>If the Pebble app says your shortcut is out of date, delete Pebble Chat in Shortcuts before you install the new one.</li></ul>
+<h2>On Android</h2>
+<p>Chat sends ordinary texts on Android. It needs permission to send SMS, and there's no shortcut to install. We haven't tested it.</p>
+</div></section>
+
+<section class="page" id="help">
+<div class="band k"><div class="wrap"><h1>Problems and privacy</h1><p class="lead">What the messages mean, and where your details are kept.</p></div></div>
+<div class="wrap">
+<div class="warn big"><h2>If you see "Replace Daily?", tap Cancel</h2><p>Replace erases everything Daily has saved on your phone and watch: notes, places, Big Days, keys and passwords. It can appear when Daily was first installed from somewhere else, such as a file instead of the Appstore. Removing Daily is likely to erase them too, so write your keys down first.</p></div>
+<h2>What Daily says and what to do</h2>
+<table class="stack"><thead><tr><th>You see</th><th>Do this</th></tr></thead><tbody>
+<tr><td>Phone not connected</td><td>Bring your phone nearby and check Bluetooth. Voice, weather and calendar all need it.</td></tr>
+<tr><td>Voice needs your phone</td><td>Open the Pebble app and wait for the watch to connect.</td></tr>
+<tr><td>No weather data</td><td>Allow location for the Pebble app. Then select that line on Today and press Up to try again.</td></tr>
+<tr><td>My calendar isn't there</td><td>Allow calendar access for the Pebble app and for Daily. All-day events never show.</td></tr>
+<tr><td>Turn on Add to iCloud Calendar</td><td>Follow <a href="#calendar">Apple Calendar</a>. Nothing was saved.</td></tr>
+<tr><td>Apple ID or app-specific password not accepted</td><td>Make a new app-specific password. Your normal one won't work.</td></tr>
+<tr><td>Couldn't add to Calendar</td><td>iCloud didn't answer. Say it again.</td></tr>
+<tr><td>Not deleted</td><td>The reason is underneath. Your calendar hasn't changed, so delete the event on your iPhone or try again. See <a href="#calendar">Apple Calendar</a>.</td></tr>
+<tr><td>It may not be deleted</td><td>iCloud stopped answering part way through. Check the event on your iPhone.</td></tr>
+<tr><td>4 timers already. Cancel one first</td><td>Open a timer on Today and press Down to cancel it.</td></tr>
+<tr><td>Not set up – open its settings</td><td>Sign in again in the Apple Notes plugin.</td></tr>
+<tr><td>This needs a TomTom key</td><td>Follow <a href="#traffic">Traffic with TomTom</a>.</td></tr>
+<tr><td>Traffic key not working</td><td>Copy the whole key again and tap "Test key".</td></tr>
+<tr><td>Set up Chat in the Pebble app</td><td>This comes from Pebble's Chat app. Follow <a href="#messages">Messages from your watch</a>.</td></tr>
+<tr><td>A message you spoke was saved as a note or event</td><td>Daily doesn't send messages. Use <a href="#messages">Pebble's Chat app</a>.</td></tr>
+<tr><td>A big day has disappeared, or a list has a big day's name</td><td>Update Daily to the latest version. In 3.0, adding to a list could remove your first big day or start a note such as "Christmas: milk". Add the day again after updating.</td></tr>
+<tr><td>Daily is paused</td><td>Turn off Pause Daily at the top of settings.</td></tr>
+</tbody></table>
+<h2>Where your details are kept</h2>
+<p>Daily has no accounts, and nothing it saves is sent to its developer. Some features need another service, and this is what each one is sent.</p>
+<table class="stack"><thead><tr><th>Service</th><th>What it gets</th><th>When</th></tr></thead><tbody>
+<tr><td>Open-Meteo</td><td>Your location, to about 100 metres</td><td>Weather checks</td></tr>
+<tr><td>Pebble's voice service</td><td>What you say</td><td>When you speak to Daily</td></tr>
+<tr><td>TomTom</td><td>Where you are, where you're going and your key</td><td>Only with a key</td></tr>
+<tr><td>iCloud Calendar</td><td>Events you add or delete, your Apple Account email and Daily's password</td><td>Only if turned on</td></tr>
+<tr><td>Apple Notes plugin</td><td>New notes and list items, which it passes to iCloud</td><td>Only if chosen</td></tr></tbody></table>
+<p>Your keys and passwords are saved by the Pebble app on your phone, in Daily's own storage. Pebble doesn't yet offer watch apps its encrypted storage. That's another reason to use an app-specific password, which you can cancel by itself. Notes, places and Big Days are saved on your watch.</p>
+<h2>Limits</h2>
+<p>Daily holds 10 notes, 8 places, 12 Big Days and 4 timers. A note is about 60 characters, and a longer list carries on in a second note. If two other apps wake the watch in the minute before a timer ends, it can ring a few seconds late.</p>
+<h2>What hasn't been fully tested</h2>
+<ul><li>Daily is tested on a Pebble Time 2 with an iPhone. Android hasn't been tested, and Apple Notes won't work there.</li>
+<li>Adding to iCloud Calendar worked in earlier versions but hasn't been retried since 3.0.</li>
+<li>Deleting from iCloud was tested with a stand-in calendar server, not a real iCloud account. Try it on an event you don't need first.</li>
+<li>Adding a Big Day with a real voice, instead of typed test words, hasn't been confirmed.</li></ul>
+<h2>Good to know</h2><p>This guide sets no cookies and has no tracking. Daily is an independent app. It isn't made or endorsed by Core Devices, Apple or TomTom.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="#home">All pages</a><span>Daily 3.3 guide, December 2026</span></div></footer>
+<script>{const pages=[...document.querySelectorAll('.page')];function show(first){const t=document.getElementById(location.hash.slice(1)),p=t&&t.closest('.page')||pages[0];pages.forEach(x=>x.hidden=x!==p);document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+p.id){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40}else a.removeAttribute('aria-current')});if(t&&t!==p)t.scrollIntoView();else if(!first)scrollTo(0,0)}
+addEventListener('hashchange',()=>show());show(true)}</script></body></html>

@@ -1,1 +1,9 @@
-# Daily-Guide
+# Daily setup guide
+
+The setup guide for [Daily](https://apps.repebble.com/daily_af060a44fe8748759101a89a), a free app for the Pebble Time 2.
+
+Read it at https://andyzot.github.io/Daily-Guide/
+
+This guide describes Daily 3.3. Daily is an independent app and isn't made or endorsed by Core Devices, Apple or TomTom.
+
+The Barlow fonts are under the SIL Open Font License, in `fonts/OFL.txt`.
