@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Daily setup guide</title>
-<meta name="claude:search" content="Setup guide website for Daily, a Pebble Time 2 watch app. Eight pages cover installing it, voice commands, Apple Calendar, Apple Notes, TomTom traffic, Big Days countdowns, messages with Pebble's Chat app, and fixing problems. Bold colour bands with pictures of the watch screens. Also a manual or help site.">
-<meta name="description" content="How to set up Daily on a Pebble Time 2: voice, Apple Calendar, Apple Notes, TomTom traffic, Big Days and messages.">
+<meta name="claude:search" content="Setup guide website for Daily, a Pebble Time 2 and Round 2 watch app. Eight pages cover installing it, voice commands, Apple Calendar, Apple Notes, TomTom traffic, Big Days countdowns, messages with Pebble's Chat app, and fixing problems. Bold colour bands with pictures of the watch screens. Also a manual or help site.">
+<meta name="description" content="How to set up Daily on a Pebble Time 2 or Round 2: voice, Apple Calendar, Apple Notes, TomTom traffic, Big Days and messages.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/Barlow-400.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/Barlow-600.woff2) format('woff2')}
@@ -46,6 +46,7 @@ footer{background:var(--k);color:#fff;padding-block:24px}footer .wrap{display:fl
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.watch{justify-self:start}.two.top .watch{margin-top:0}.say{display:block}.say dt{border:0;padding-bottom:2px}.say dd{padding-top:0}.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.home{font-size:18px}
 .stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.stack td:nth-child(3){color:var(--mut)}}
 .facts+p{margin-top:26px}
+.shots .round img{border:0;border-radius:50%;image-rendering:auto;box-shadow:0 0 0 4px #2a2a2e;margin:4px 0 10px}
 </style></head><body>
 <header class="top"><a class="home" href="#home">Daily guide</a><nav aria-label="Guide pages" class="scroll"><a href="#start">Start</a><a href="#say">Voice</a><a href="#calendar">Calendar</a><a href="#notes">Notes</a><a href="#traffic">Traffic</a><a href="#bigdays">Big Days</a><a href="#messages">Messages</a><a href="#help">Help</a></nav></header>
 <main>
@@ -55,7 +56,7 @@ footer{background:var(--k);color:#fff;padding-block:24px}footer .wrap{display:fl
 <p class="lead">Daily shows what's next, where you're going, what to remember and how today looks, without taking your phone out.</p>
 <p>It works as soon as you install it. Everything after the first page of this guide is optional, so set up only what you'll use.</p>
 <p><a class="btn" href="#start">Start here</a></p></div>
-<figure class="watch"><img src="img/today.png" width="200" height="228" alt="Daily's Today card: 3 sleeps to Christmas, then Cloudy, 8 degrees, no warnings"></figure></div></div>
+<figure class="watch"><img src="img/today.png" width="200" height="228" alt="Daily's Today card: Cloudy, 3 degrees, snow later, then a team meeting at 15:30 and sunset at 16:21"></figure></div></div>
 <div class="wrap"><ol class="line">
 <li class="cg"><a href="#start"><small>Everyone</small><b>Start here</b><span>Install it, allow permissions and learn the buttons</span></a></li>
 <li class="ck"><a href="#say"><small>Everyone</small><b>What you can say</b><span>Notes, events and timers, with examples</span></a></li>
@@ -66,13 +67,13 @@ footer{background:var(--k);color:#fff;padding-block:24px}footer .wrap{display:fl
 <li class="ca"><a href="#messages"><small>Optional, free, not part of Daily</small><b>Messages from your watch</b><span>Send and answer iMessages with Pebble's Chat app</span></a></li>
 <li class="ck"><a href="#help"><small>Everyone</small><b>Problems and privacy</b><span>What each error means and where your details are kept</span></a></li>
 </ol>
-<p class="note">This guide is for Daily 3.3 on the Pebble Time 2. A Pebble 2 Duo runs Daily 1.8, which has fewer features and different screens. The watch pictures show sample data.</p></div>
+<p class="note">This guide is for Daily 3.6 on the Pebble Time 2 and Pebble Round 2. A Pebble 2 Duo runs Daily 1.8, which has fewer features and different screens. The watch pictures show sample data, mostly on the Time 2. The Round 2 has the same features in a round layout.</p></div>
 </section>
 
 <section class="page" id="start">
 <div class="band g"><div class="wrap"><h1>Start here</h1><p class="lead">Install Daily, let it see what it needs and put it on a button.</p></div></div>
 <div class="wrap">
-<dl class="facts"><div><dt>You get</dt><dd>Weather, notes, timers, places, steps, Big Days and your calendar</dd></div><div><dt>Cost</dt><dd>Free, no accounts</dd></div><div><dt>Time</dt><dd>About 5 minutes</dd></div><div><dt>You need</dt><dd>A Pebble Time 2 and Pebble app 2.0 or later</dd></div></dl>
+<dl class="facts"><div><dt>You get</dt><dd>Weather, notes, timers, places, steps, Big Days and your calendar</dd></div><div><dt>Cost</dt><dd>Free, no accounts</dd></div><div><dt>Time</dt><dd>About 5 minutes</dd></div><div><dt>You need</dt><dd>A Pebble Time 2 or Round 2, and Pebble app 2.0 or later</dd></div></dl>
 <h2>Install and allow permissions</h2>
 <ol class="steps">
 <li>Open <a href="https://apps.repebble.com/daily_af060a44fe8748759101a89a">Daily in the Pebble Appstore</a> and install it.</li>
@@ -90,9 +91,11 @@ If you say no, Daily still works without that part.</li>
 </ol>
 <p>From the watch face, holding Up now starts listening straight away and holding Down opens Daily. You can change what each one does in Daily's settings, under Reminders &amp; voice.</p>
 <h2>Find your way around</h2>
-<p>There are four cards: Today, Next up, Notes and Where to. Daily always opens on Today, and Down takes you through each card and on to the next.</p>
-<div class="shots"><figure><img src="img/today.png" width="200" height="228" alt="Daily's Today card: 3 sleeps to Christmas, then Cloudy, 8 degrees, no warnings"><figcaption>Today opens with any countdown, then the weather.</figcaption></figure><figure><img src="img/today-events.png" width="200" height="228" alt="Today further down: a team catch-up at 15:30 and a dentist appointment at 17:00"><figcaption>Next is everything left today.</figcaption></figure><figure><img src="img/next.png" width="200" height="228" alt="The Next up card with a haircut tomorrow at 09:30 and a car service at 14:00"><figcaption>Next up starts with tomorrow.</figcaption></figure><figure><img src="img/opened.png" width="200" height="228" alt="An opened entry with a tick, three dots and a bin down the right side"><figcaption>An opened entry, with its buttons down the side.</figcaption></figure></div>
-<p>Running timers go to the top of Today. If there's something to watch out for, such as rain at 3pm, a warning takes the weather's place.</p>
+<p>There are four cards: Today, Next up, Notes and Where to. Daily always opens on Today, and Down takes you through each card and on to the next. The new card's name shows for a moment, then slides away.</p>
+<div class="shots"><figure><img src="img/today.png" width="200" height="228" alt="Daily's Today card: Cloudy, 3 degrees, snow later, then a team meeting at 15:30 and sunset at 16:21"><figcaption>Today has the weather, then the rest of your day in time order.</figcaption></figure><figure><img src="img/next.png" width="200" height="228" alt="The Next up card with a hair cut tomorrow at 09:30 and a car service at 14:00"><figcaption>Next up starts with tomorrow in full.</figcaption></figure><figure><img src="img/week.png" width="200" height="228" alt="The week ahead: Thursday dentist 14:00, Friday 3 from 09:30, Saturday day off, Monday vet visit 10:15"><figcaption>Then there is one line for each busy day.</figcaption></figure><figure><img src="img/opened.png" width="200" height="228" alt="An opened entry with a tick, three dots and a bin down the right side"><figcaption>An opened entry has its buttons down the side.</figcaption></figure></div>
+<p>Running timers go to the top of Today, followed by any countdown, all-day events in one line, and warnings that apply now. The weather comes next. A warning for later, such as snow from 22:00, takes its place by time, and so do sunrise and sunset.</p>
+<p>On Next up, press Select on a day's line to open that day.</p>
+<div class="shots"><figure class="round"><img src="img/round-today.png" width="200" height="200" alt="Today on the Pebble Round 2: Cloudy, 3 degrees, snow later, then a team meeting"><figcaption>Today on the Round 2.</figcaption></figure><figure class="round"><img src="img/round-next.png" width="200" height="200" alt="Next up on the Pebble Round 2, with a hair cut tomorrow at 09:30"><figcaption>Next up on the Round 2.</figcaption></figure></div>
 <table><thead><tr><th>Button</th><th>On a card</th><th>In an opened entry</th></tr></thead><tbody>
 <tr><td>Down</td><td>Next entry, then the next card</td><td>Delete (a calendar event asks how)</td></tr>
 <tr><td>Up</td><td>Previous entry or card</td><td>Done (on Where to, the journey; on the weather, refresh)</td></tr>
@@ -105,6 +108,8 @@ If you say no, Daily still works without that part.</li>
 <h2>Change the settings</h2>
 <p>Open Daily's settings in the Pebble app on your phone. You can set the text size, dark mode, miles or kilometres, and °C or °F. Press the green Save button at the bottom when you've finished.</p>
 <p>Dark mode starts as "Same as watch", which needs watch software 4.45 or newer. On older software, choose On to have it all the time.</p>
+<p>"Return to watch face" closes Daily when you haven't pressed anything for 3 to 30 seconds. It's off until you choose a time. Anything you've opened stays for at least 15 seconds.</p>
+<p>You can also turn off all-day events, special days, and sunrise and sunset.</p>
 </div></section>
 
 <section class="page" id="say">
@@ -128,8 +133,8 @@ If you say no, Daily still works without that part.</li>
 <dl class="say"><dt>Set a timer for 30 minutes</dt><dd>Starts straight away. Back undoes it.</dd>
 <dt>Set a pasta timer for 8 minutes</dt><dd>Gives it a name, so you know which one is ringing.</dd>
 <dt>Set a timer for 6pm</dt><dd>That's a time of day, so it becomes a calendar event.</dd></dl>
-<div class="shots"><figure><img src="img/timer-set.png" width="200" height="228" alt="Timer set: 20 min, Pasta, rings at 14:30, with Back to undo"><figcaption>Daily shows when it will ring.</figcaption></figure><figure><img src="img/timer-today.png" width="200" height="228" alt="Today in dark mode with a pasta timer at the top, 19:59 left"><figcaption>It then runs at the top of Today.</figcaption></figure><figure><img src="img/timer-15.png" width="200" height="228" alt="An orange screen counting down with 15 seconds left"><figcaption>You get a warning at 15 seconds.</figcaption></figure><figure><img src="img/timer-up.png" width="200" height="228" alt="Time's up, with buttons for 1 more minute, Stop and 5 more minutes"><figcaption>Press Stop, or add a little more time.</figcaption></figure></div>
-<p>You need your phone to set a timer by voice, but not while it runs. Up to four can run at once, for up to 24 hours each. To add time or cancel one, open it on Today. Your watch's volume and mute settings apply.</p>
+<div class="shots"><figure><img src="img/timer-set.png" width="200" height="228" alt="Timer set: 20 min, Pasta, rings at 14:30, with Back to undo"><figcaption>Daily shows when it will ring.</figcaption></figure><figure><img src="img/timer-15.png" width="200" height="228" alt="An orange screen counting down with 15 seconds left"><figcaption>You get a warning at 15 seconds.</figcaption></figure><figure><img src="img/timer-up.png" width="200" height="228" alt="Time's up, with buttons for 1 more minute, Stop and 5 more minutes"><figcaption>Press Stop, or add a little more time.</figcaption></figure></div>
+<p>You need your phone to set a timer by voice, but not while it runs. Up to four can run at once, for up to 24 hours each. To add time or cancel one, open it on Today. It runs at the top of Today. Your watch's volume and mute settings apply. The Round 2 has no speaker, so timers there only buzz.</p>
 <h2>Big Days</h2>
 <dl class="say"><dt>Count down to Mum's birthday on 14 March</dt><dd>Check the date, then press Select to save.</dd>
 <dt>Count down to our holiday in Majorca on 12 June</dt><dd>Gets the holiday scene on the day.</dd>
@@ -145,7 +150,11 @@ If you say no, Daily still works without that part.</li>
 <div class="wrap">
 <dl class="facts"><div><dt>You get</dt><dd>Events by voice, alerts from your iPhone, and Delete from your watch</dd></div><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Time</dt><dd>About 10 minutes</dd></div><div><dt>You need</dt><dd>An Apple Account with two-factor authentication</dd></div></dl>
 <h2>See your events</h2>
-<p>Say yes when the Pebble app asks if Daily can use your calendar. Today then shows the rest of today's events, and Next up shows tomorrow's. They come from the calendars on your phone. All-day events are left out. If that's all you want, you can stop here.</p>
+<p>Say yes when the Pebble app asks if Daily can use your calendar. Today then shows the rest of today's events. Next up shows tomorrow's in full, then a line for each busy day in the five days after it. They come from the calendars on your phone. If that's all you want, you can stop here.</p>
+<h2>All-day events and special days</h2>
+<div class="shots"><figure><img src="img/all-day.png" width="200" height="228" alt="Today with Mum's birthday + 2 in one line at the top, then the weather and a team meeting"><figcaption>Today's all-day events share one line.</figcaption></figure></div>
+<p>Select on that line shows them all. Later ones are on Next up. Deleting one only hides it in Daily.</p>
+<p>New Year's Eve, Christmas, Valentine's Day, Halloween and other fixed dates show by themselves, on the day and for six days before. For bank holidays and Easter, turn on your country's holidays calendar in the iPhone's Calendar app, then in the Pebble app's calendar settings.</p>
 <h2>Create a password just for Daily</h2>
 <p>Adding or deleting events needs an app-specific password. Your normal Apple password won't work here, so don't type it into Daily.</p>
 <ol class="steps">
@@ -159,15 +168,15 @@ If you say no, Daily still works without that part.</li>
 <li>Open Daily on your watch and leave it open.</li>
 <li>In the Pebble app, open Daily's settings, then iCloud Calendar. Set "Add to iCloud Calendar" to On.</li>
 <li>Enter your Apple Account email and the app-specific password.</li>
-<li>Tap "Save &amp; find my calendars". Settings closes, which is normal.</li>
-<li>Wait for the watch to say how many calendars it found.</li>
-<li>Open settings again, pick a calendar under "Add events to:" and press Save.</li>
+<li>Tap "Find my calendars" and wait for the list. Settings stays open.</li>
+<li>Choose a calendar under "New events go to:". If you only have one, Daily picks it for you.</li>
+<li>Press Save.</li>
 </ol>
 <h2>Get the alerts on your watch</h2>
 <p>The alert comes from your iPhone. Under Settings, Notifications, Calendar, allow notifications. Then check that the Pebble app is passing Calendar notifications to your watch.</p>
 <h2>Delete an event</h2>
 <div class="shots"><figure><img src="img/bin.png" width="200" height="228" alt="A choice of Delete from iPhone too, or Hide in Daily"><figcaption>The bin asks each time.</figcaption></figure><figure><img src="img/not-deleted.png" width="200" height="228" alt="Not deleted. Other people are in it. Delete it on your iPhone"><figcaption>If it can't delete an event, it says why.</figcaption></figure></div>
-<p>Open the event and press Down for the bin, then choose:</p>
+<p>For an event with a time, open it and press Down for the bin, then choose:</p>
 <ul><li>"Delete from iPhone too" removes it from your iCloud calendar. This is selected first, so check before you press Select.</li>
 <li>"Hide in Daily" takes it off your watch and leaves your calendar alone.</li></ul>
 <p>For a repeating event, only that day's goes. Daily won't delete an event with other people in it, because iCloud could email them. It also leaves events in calendars you can't change, and any two that look the same.</p>
@@ -265,7 +274,7 @@ If you say no, Daily still works without that part.</li>
 <p>You can also say "in 10 days" or "on Friday". Christmas, New Year, Halloween, Valentine's Day and a few others don't need a date. For a holiday, say "our holiday in…" or a well-known place.</p>
 <h2>When the countdown shows</h2>
 <p>The countdown starts 14 days before and sits at the top of Today. Christmas, for example, shows from 11 December. If you save a day that's further off, Daily tells you when its countdown will start.</p>
-<div class="shots"><figure><img src="img/big-check.png" width="200" height="228" alt="The check screen: Sam's birthday, Tue 20 Apr, 119 sleeps, every year"><figcaption>Check the date.</figcaption></figure><figure><img src="img/big-saved.png" width="200" height="228" alt="A message: Saved. Countdown starts 6 Apr"><figcaption>A day further off waits its turn.</figcaption></figure><figure><img src="img/today.png" width="200" height="228" alt="Today with 3 sleeps to Christmas at the top, then the weather"><figcaption>From 14 days before, it leads Today.</figcaption></figure></div>
+<div class="shots"><figure><img src="img/big-check.png" width="200" height="228" alt="The check screen: Sam's birthday, Tue 20 Apr, 119 sleeps, every year"><figcaption>Check the date.</figcaption></figure><figure><img src="img/big-saved.png" width="200" height="228" alt="A message: Saved. Countdown starts 6 Apr"><figcaption>A day further off waits its turn.</figcaption></figure></div>
 <p>If more than one day is within 14 days, Today shows the nearest.</p>
 <h2>See all your days</h2>
 <p>On Today, go to the weather or a warning and press Select to open it. Press Select again for the three dots, then choose Big days. If a countdown is showing, you can open that instead and choose See all.</p>
@@ -321,7 +330,7 @@ If you say no, Daily still works without that part.</li>
 <tr><td>Phone not connected</td><td>Bring your phone nearby and check Bluetooth. Voice, weather and calendar all need it.</td></tr>
 <tr><td>Voice needs your phone</td><td>Open the Pebble app and wait for the watch to connect.</td></tr>
 <tr><td>No weather data</td><td>Allow location for the Pebble app. Then select that line on Today and press Up to try again.</td></tr>
-<tr><td>My calendar isn't there</td><td>Allow calendar access for the Pebble app and for Daily. All-day events never show.</td></tr>
+<tr><td>My calendar isn't there</td><td>Allow calendar access for the Pebble app and for Daily. For all-day events, check they're turned on in Daily's settings, under Calendar.</td></tr>
 <tr><td>Turn on Add to iCloud Calendar</td><td>Follow <a href="#calendar">Apple Calendar</a>. Nothing was saved.</td></tr>
 <tr><td>Apple ID or app-specific password not accepted</td><td>Make a new app-specific password. Your normal one won't work.</td></tr>
 <tr><td>Couldn't add to Calendar</td><td>iCloud didn't answer. Say it again.</td></tr>
@@ -348,13 +357,14 @@ If you say no, Daily still works without that part.</li>
 <h2>Limits</h2>
 <p>Daily holds 10 notes, 8 places, 12 Big Days and 4 timers. A note is about 60 characters, and a longer list carries on in a second note. If two other apps wake the watch in the minute before a timer ends, it can ring a few seconds late.</p>
 <h2>What hasn't been fully tested</h2>
-<ul><li>Daily is tested on a Pebble Time 2 with an iPhone. Android hasn't been tested, and Apple Notes won't work there.</li>
+<ul><li>The Round 2 version has only been tested on a simulated watch.</li>
+<li>Daily is tested on a Pebble Time 2 with an iPhone. Android hasn't been tested, and Apple Notes won't work there.</li>
 <li>Adding to iCloud Calendar worked in earlier versions but hasn't been retried since 3.0.</li>
 <li>Deleting from iCloud was tested with a stand-in calendar server, not a real iCloud account. Try it on an event you don't need first.</li>
 <li>Adding a Big Day with a real voice, instead of typed test words, hasn't been confirmed.</li></ul>
 <h2>Good to know</h2><p>This guide sets no cookies and has no tracking. Daily is an independent app. It isn't made or endorsed by Core Devices, Apple or TomTom.</p>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="#home">All pages</a><span>Daily 3.3 guide, December 2026</span></div></footer>
+<footer><div class="wrap"><a href="#home">All pages</a><span>Daily 3.6 guide, December 2026</span></div></footer>
 <script>{const pages=[...document.querySelectorAll('.page')];function show(first){const t=document.getElementById(location.hash.slice(1)),p=t&&t.closest('.page')||pages[0];pages.forEach(x=>x.hidden=x!==p);document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+p.id){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40}else a.removeAttribute('aria-current')});if(t&&t!==p)t.scrollIntoView();else if(!first)scrollTo(0,0)}
 addEventListener('hashchange',()=>show());show(true)}</script></body></html>
